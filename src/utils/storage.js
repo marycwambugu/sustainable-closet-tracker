@@ -1,14 +1,20 @@
-const KEY = "closet_items_v1";
+const KEY = "sustainable-closet-items-v1";
 
 export function loadItems() {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch (e) {
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
     return [];
   }
 }
 
 export function saveItems(items) {
-  localStorage.setItem(KEY, JSON.stringify(items));
+  try {
+    localStorage.setItem(KEY, JSON.stringify(items));
+  } catch {
+    // ignore write errors (private mode etc.)
+  }
 }

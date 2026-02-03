@@ -1,36 +1,44 @@
-import { costPerWear, money } from "../utils/math";
-
 export default function ItemCard({ item, onDelete, onWear }) {
-  const cpw = costPerWear(item.price, item.timesWorn);
+
+  const costPerWear =
+    item.worn > 0
+      ? (item.price / item.worn).toFixed(2)
+      : item.price.toFixed(2);
 
   return (
     <div className="card">
-      <div className="cardTop">
-        <div>
-          <h3>{item.name}</h3>
-          <p className="muted">{item.category}</p>
-        </div>
-        <button className="danger" onClick={onDelete}>Delete</button>
-      </div>
+
+      <h3>{item.name}</h3>
+      <p>{item.category}</p>
 
       <div className="stats">
         <div>
-          <span className="muted">Price</span>
-          <strong>{money(item.price)}</strong>
+          <small>Price</small>
+          <p>US${item.price.toFixed(2)}</p>
         </div>
+
         <div>
-          <span className="muted">Worn</span>
-          <strong>{item.timesWorn}</strong>
+          <small>Worn</small>
+          <p>{item.worn}</p>
         </div>
+
         <div>
-          <span className="muted">Cost / wear</span>
-          <strong>{money(cpw)}</strong>
+          <small>Cost / wear</small>
+          <p>US${costPerWear}</p>
         </div>
       </div>
 
-      <div className="actions">
-        <button onClick={onWear}>+1 wear</button>
-      </div>
+      <button onClick={() => onWear(item.id)}>
+        +1 wear
+      </button>
+
+      <button
+        onClick={() => onDelete(item.id)}
+        style={{ background: "#ff6b81" }}
+      >
+        Delete
+      </button>
+
     </div>
   );
 }

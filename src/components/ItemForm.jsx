@@ -1,76 +1,77 @@
-import { useState } from "react";
-
-function uid() {
-  return crypto.randomUUID
-    ? crypto.randomUUID()
-    : String(Date.now() + Math.random());
-}
+import { useMemo, useState } from "react";
+import { CATEGORIES } from "../utils/categories";
 
 export default function ItemForm({ onAdd }) {
-  const [name, setName] = useState("");
-  const [category, setCategory] = useState("Tops");
-  const [price, setPrice] = useState("");
-  const [timesWorn, setTimesWorn] = useState(0);
+  const categories = useMemo(() => CATEGORIES, []);
 
-  function submit(e) {
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState(categories[0] ?? "Tops");
+  const [price, setPrice] = useState("");
+  const [worn, setWorn] = useState("1");
+
+  function onSubmit(e) {
     e.preventDefault();
 
-    const p = Number(price);
-    const w = Number(timesWorn);
+    const cleanName = name.trim();
+    const cleanPrice = Number(price);
+    const cleanWorn = Number(worn);
 
-    if (!name.trim() || !Number.isFinite(p)) return;
+    if (!cleanName) return;
+    if (!Number.isFinite(cleanPrice) || cleanPrice < 0) return;
+    if (!Number.isFinite(cleanWorn) || cleanWorn < 1) return;
 
     onAdd({
-      id: uid(),
-      name: name.trim(),
+      name: cleanName,
       category,
-      price: p,
-      timesWorn: w || 0,
-      createdAt: new Date().toISOString()
+      price: cleanPrice,
+      worn: cleanWorn,
     });
 
     setName("");
     setPrice("");
-    setTimesWorn(0);
-    setCategory("Tops");
+    setWorn("1");
+    setCategory(categories[0] ?? "Tops");
   }
 
   return (
-    <form onSubmit={submit} className="form">
+    <form className="form" onSubmit={onSubmit}>
       <h2>Add item</h2>
 
-      <input
-        placeholder="Item name"
-        value={name}
-        onChange={e => setName(e.target.value)}
-      />
+      <div className="addRow">
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Item name"
+          aria-label="Item name"
+        />
 
-      <select
-        value={category}
-        onChange={e => setCategory(e.target.value)}
-      >
-        <option>Tops</option>
-        <option>Bottoms</option>
-        <option>Outerwear</option>
-        <option>Shoes</option>
-        <option>Accessories</option>
-      </select>
+        <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category">
+          {categories.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
 
-      <input
-        type="number"
-        placeholder="Price"
-        value={price}
-        onChange={e => setPrice(e.target.value)}
-      />
+        <input
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          placeholder="Price"
+          inputMode="decimal"
+          aria-label="Price"
+        />
 
-      <input
-        type="number"
-        placeholder="Times worn"
-        value={timesWorn}
-        onChange={e => setTimesWorn(e.target.value)}
-      />
+        <input
+          value={worn}
+          onChange={(e) => setWorn(e.target.value)}
+          placeholder="Worn"
+          inputMode="numeric"
+          aria-label="Times worn"
+          title="How many times have you worn it already?"
+        />
 
-      <button type="submit">Add</button>
+        <button type="submit">Add</button>
+      </div>
     </form>
   );
 }
