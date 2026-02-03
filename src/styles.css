@@ -1,0 +1,128 @@
+/* ---------- Base ---------- */
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #0c1512;
+  color: #ffe4f1;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* ---------- Header ---------- */
+
+.header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 48px;
+  color: #ff8fc7;
+  margin-bottom: 6px;
+}
+
+.header p {
+  color: #c7e9d5;
+  margin-bottom: 28px;
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  background: #13211c;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid #254338;
+  margin-bottom: 18px;
+}
+
+/* ---------- Grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Inputs ---------- */
+
+input,
+select {
+  background: #0c1512;
+  border: 1px solid #254338;
+  padding: 10px;
+  border-radius: 10px;
+  color: #ffe4f1;
+  margin-right: 8px;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  background: linear-gradient(45deg, #ff8fc7, #1f7a5c);
+  border: none;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.danger {
+  background: #ff4d6d;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: #0f1b17;
+  border: 1px solid #254338;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.muted {
+  color: #b7dcc8;
+}
+
+/* ---------- Stats ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.stats div {
+  background: #0c1512;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #254338;
+}
+
+.stats span {
+  display: block;
+  font-size: 12px;
+  color: #9bd3b0;
+}
+
+.insight {
+  margin-top: 14px;
+  color: #ffb6db;
+}
